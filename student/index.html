@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Performance Prediction System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <div class="brand-icon">SP</div>
+        <div>
+          <h1>Student Performance Prediction System</h1>
+          <p>Multiple Linear Regression (Normal Equation Engine)</p>
+        </div>
+      </div>
+      <button id="toggleFormulaBtn" class="btn btn-outline">Model Weights &amp; Formula</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Collapsible Model Formula Card -->
+    <section id="formulaPanel" class="card formula-card hidden">
+      <h2>Learned Linear Regression Equation</h2>
+      <p class="subtitle">Trained via Normal Equation: <code>w = (X<sup>T</sup>X)<sup>-1</sup>X<sup>T</sup>y</code> on 12 baseline records</p>
+      <div id="equationDisplay" class="equation-box">Loading weights...</div>
+    </section>
+
+    <!-- KPI Summary Bar -->
+    <section class="kpi-grid">
+      <div class="card kpi-card">
+        <span class="kpi-label">Total Students</span>
+        <strong id="kpiTotal" class="kpi-value">0</strong>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Class Average</span>
+        <strong id="kpiAvg" class="kpi-value">0.0%</strong>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Pass Rate (&ge; 50%)</span>
+        <strong id="kpiPassRate" class="kpi-value">0%</strong>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Grid -->
+    <section class="main-grid">
+      <!-- Input Form Card -->
+      <div class="card">
+        <h2>Student Input Parameters</h2>
+        <form id="studentForm">
+          <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="e.g., Sameer Ali" required />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="studyHours">Study Hours / Week</label>
+              <span id="hoursVal" class="val-badge">8.0 hrs</span>
+            </div>
+            <input type="range" id="studyHours" min="0" max="40" step="0.5" value="8" />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="attendance">Attendance Percentage</label>
+              <span id="attendanceVal" class="val-badge">80%</span>
+            </div>
+            <input type="range" id="attendance" min="0" max="100" step="1" value="80" />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="prevScore">Previous Exam Score</label>
+              <span id="prevScoreVal" class="val-badge">70%</span>
+            </div>
+            <input type="range" id="prevScore" min="0" max="100" step="1" value="70" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Add Student to Report</button>
+        </form>
+      </div>
+
+      <!-- Live Prediction Preview Card -->
+      <div class="card prediction-card">
+        <h2>Live Score Prediction</h2>
+        <div class="score-display">
+          <span id="liveScore" class="big-score">73.81%</span>
+          <span id="liveGradeBadge" class="badge badge-pass">B (Pass)</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="scoreProgress" class="progress-fill" style="width: 73.81%;"></div>
+        </div>
+
+        <div id="adviceBox" class="advice-box">
+          Solid trajectory! Maintaining consistent weekly study hours and attendance will secure a B or higher.
+        </div>
+
+        <div class="breakdown-list">
+          <div class="breakdown-item">
+            <span>Study Hours Contribution:</span>
+            <strong id="contribHours">+0.00 pts</strong>
+          </div>
+          <div class="breakdown-item">
+            <span>Attendance Contribution:</span>
+            <strong id="contribAttendance">+0.00 pts</strong>
+          </div>
+          <div class="breakdown-item">
+            <span>Previous Score Contribution:</span>
+            <strong id="contribPrev">+0.00 pts</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Records Table Card -->
+    <section class="card table-section">
+      <div class="table-header">
+        <h2>Predicted Student Records</h2>
+        <div class="table-actions">
+          <input type="text" id="searchInput" placeholder="Search by name..." class="search-input" />
+          <button id="exportCsvBtn" class="btn btn-outline">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Study Hrs/Wk</th>
+              <th>Attendance</th>
+              <th>Prev. Score</th>
+              <th>Predicted Final</th>
+              <th>Grade &amp; Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody">
+            <tr id="emptyRow">
+              <td colspan="7" class="empty-msg">No student records added yet. Use the form above to add a student.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

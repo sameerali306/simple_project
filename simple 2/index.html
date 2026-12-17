@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Recommendation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>AI Career Recommendation System</h1>
+        <p>Discover a career that matches your interests and skills.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Find Your Career Path</h2>
+            <p>
+                Answer the following questions. Our expert system
+                will analyze your answers and suggest suitable careers.
+            </p>
+        </section>
+
+        <form id="careerForm">
+
+            <div class="form-group">
+                <label for="studentName">Your Name</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <h3>1. Select Your Interests</h3>
+                <p class="hint">You can select more than one option.</p>
+
+                <label class="option">
+                    <input type="checkbox" name="interest" value="programming">
+                    Programming and Software Development
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="interest" value="data">
+                    Data and Statistics
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="interest" value="design">
+                    Creative and Graphic Design
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="interest" value="networking">
+                    Computer Networking
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="interest" value="ai">
+                    Artificial Intelligence
+                </label>
+            </div>
+
+            <div class="form-group">
+                <h3>2. Select Your Skills</h3>
+                <p class="hint">Choose the skills you have or enjoy using.</p>
+
+                <label class="option">
+                    <input type="checkbox" name="skill" value="coding">
+                    Coding and Programming
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="skill" value="math">
+                    Mathematics
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="skill" value="creativity">
+                    Creativity
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="skill" value="problem">
+                    Problem Solving
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="skill" value="technical">
+                    Technical Skills
+                </label>
+            </div>
+
+            <button type="submit">Get My Career Recommendation</button>
+
+            <button type="reset" class="reset-button">
+                Clear Answers
+            </button>
+
+        </form>
+
+        <section id="results" aria-live="polite"></section>
+
+        <footer>
+            <p>AI Career Recommendation System | Expert System Project</p>
+            <small>
+                Recommendations are guidance based on your selected answers.
+            </small>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

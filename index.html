@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPath AI | Career Recommendation System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">✦</span>
+                CareerPath<span>AI</span>
+            </a>
+
+            <div class="nav-tag">
+                <span class="status-dot"></span>
+                Expert System
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="hero-badge">
+                <span>✦</span> AI-Powered Career Guidance
+            </div>
+
+            <h1>Discover Your <span>Perfect Career Path</span></h1>
+
+            <p>
+                Your future starts with understanding yourself.
+                Select your interests and skills to discover career
+                paths that match your profile.
+            </p>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>05</strong>
+                    <span>Career Fields</span>
+                </div>
+                <div>
+                    <strong>Smart</strong>
+                    <span>Rule-Based Analysis</span>
+                </div>
+                <div>
+                    <strong>Free</strong>
+                    <span>Career Guidance</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="form-card">
+
+                <div class="section-heading">
+                    <div class="heading-icon">01</div>
+                    <div>
+                        <h2>Build Your Profile</h2>
+                        <p>Tell us about yourself to get recommendations.</p>
+                    </div>
+                </div>
+
+                <form id="careerForm">
+
+                    <div class="form-group">
+                        <label for="studentName">Your Full Name</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter your name"
+                            maxlength="60"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <div class="field-heading">
+                            <label>Your Interests</label>
+                            <span>Select all that apply</span>
+                        </div>
+
+                        <div class="option-grid">
+
+                            <label class="option-card">
+                                <input type="checkbox" name="interest" value="programming">
+                                <span class="option-content">
+                                    <span class="option-icon">💻</span>
+                                    <strong>Programming</strong>
+                                    <small>Building software</small>
+                                </span>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="interest" value="data">
+                                <span class="option-content">
+                                    <span class="option-icon">📊</span>
+                                    <strong>Data</strong>
+                                    <small>Working with data</small>
+                                </span>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="interest" value="design">
+                                <span class="option-content">
+                                    <span class="option-icon">🎨</span>
+                                    <strong>Design</strong>
+                                    <small>Creative designing</small>
+                                </span>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="interest" value="networking">
+                                <span class="option-content">
+                                    <span class="option-icon">🌐</span>
+                                    <strong>Networking</strong>
+                                    <small>Computer networks</small>
+                                </span>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="interest" value="ai">
+                                <span class="option-content">
+                                    <span class="option-icon">🤖</span>
+                                    <strong>Artificial Intelligence</strong>
+                                    <small>Smart technologies</small>
+                                </span>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="field-heading">
+                            <label>Your Skills</label>
+                            <span>Select all that apply</span>
+                        </div>
+
+                        <div class="option-grid">
+
+                            <label class="option-card">
+                                <input type="checkbox" name="skill" value="coding">
+                                <span class="option-content">
+                                    <span class="option-icon">⌨️</span>
+                                    <strong>Coding</strong>
+                                    <small>Writing code</small>
+                                </span>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="skill" value="math">
+                                <span class="option-content">
+                                    <span class="option-icon">➗</span>
+                                    <strong>Mathematics</strong>
+                                    <small>Logical calculations</small>
+                                </span>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="skill" value="creativity">
+                                <span class="option-content">
+                                    <span class="option-icon">✨</span>
+                                    <strong>Creativity</strong>
+                                    <small>Creative thinking</small>
+                                </span>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="skill" value="problem">
+                                <span class="option-content">
+                                    <span class="option-icon">🧩</span>
+                                    <strong>Problem Solving</strong>
+                                    <small>Solving challenges</small>
+                                </span>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="skill" value="technical">
+                                <span class="option-content">
+                                    <span class="option-icon">⚙️</span>
+                                    <strong>Technical Skills</strong>
+                                    <small>Technical knowledge</small>
+                                </span>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div id="errorMessage" class="error-message" role="alert"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn">
+                            Find My Career
+                            <span>→</span>
+                        </button>
+
+                        <button type="reset" class="reset-btn">
+                            Reset
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <aside class="info-card">
+                <div class="info-symbol">✦</div>
+                <h3>How does it work?</h3>
+                <p>
+                    Our Expert System uses predefined knowledge
+                    and logical rules to find careers that match
+                    your selected interests and skills.
+                </p>
+
+                <div class="steps">
+                    <div class="step">
+                        <span>01</span>
+                        <div>
+                            <strong>Enter Your Profile</strong>
+                            <p>Provide your interests and skills.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span>02</span>
+                        <div>
+                            <strong>AI Rule Analysis</strong>
+                            <p>The system compares your selections.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span>03</span>
+                        <div>
+                            <strong>Get Recommendations</strong>
+                            <p>Discover your top matching careers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="method-box">
+                    <span>AI METHODOLOGY</span>
+                    <strong>Rule-Based Expert System</strong>
+                    <small>Knowledge Base + Inference Engine</small>
+                </div>
+            </aside>
+
+        </section>
+
+        <section id="results" class="results-section" aria-live="polite"></section>
+
+        <footer>
+            <p>CareerPath AI — AI-Based Career Recommendation System</p>
+            <span>Developed as an Artificial Intelligence project</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

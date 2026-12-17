@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Career Recommendation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>AI Career Recommendation System</h1>
+    <p>Discover career paths based on your interests and skills.</p>
+
+    <form id="careerForm">
+      <label>Your Name</label>
+      <input type="text" id="studentName"
+        placeholder="Enter your name" required>
+
+      <h3>Select Your Interests</h3>
+      <label><input type="checkbox" name="interest" value="programming"> Programming</label>
+      <label><input type="checkbox" name="interest" value="data"> Data and Statistics</label>
+      <label><input type="checkbox" name="interest" value="design"> Creative Design</label>
+      <label><input type="checkbox" name="interest" value="networking"> Computer Networking</label>
+      <label><input type="checkbox" name="interest" value="ai"> Artificial Intelligence</label>
+
+      <h3>Select Your Skills</h3>
+      <label><input type="checkbox" name="skill" value="coding"> Coding</label>
+      <label><input type="checkbox" name="skill" value="math"> Mathematics</label>
+      <label><input type="checkbox" name="skill" value="creativity"> Creativity</label>
+      <label><input type="checkbox" name="skill" value="problem"> Problem Solving</label>
+      <label><input type="checkbox" name="skill" value="technical"> Technical Skills</label>
+
+      <button type="submit">Get Recommendation</button>
+    </form>
+
+    <section id="results" aria-live="polite"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
